@@ -14,7 +14,7 @@ export const unlinkCommand: Command = {
       return;
     }
 
-    const verification = await context.supabase.getVerificationByDiscord(
+    const verification = await context.db.getVerificationByDiscord(
       interaction.user.id,
       interaction.guildId,
     );
@@ -33,8 +33,8 @@ export const unlinkCommand: Command = {
       context.config.verifiedRoleId,
       context.config.ogAgentRoleId,
     );
-    await context.supabase.deactivateVerification(verification.id);
-    await context.supabase.logAction({
+    await context.db.deactivateVerification(verification.id);
+    await context.db.logAction({
       discordId: interaction.user.id,
       guildId: interaction.guildId,
       action: "revoked",

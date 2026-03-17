@@ -3,7 +3,7 @@ import { commands } from "./commands/index.js";
 import { config } from "./config.js";
 import { DiscordService } from "./services/discord.js";
 import { EthereumService } from "./services/ethereum.js";
-import { SupabaseService } from "./services/supabase.js";
+import { ConvexService } from "./services/convex.js";
 import type { BotContext, Command } from "./types.js";
 
 const client = new Client({
@@ -18,7 +18,7 @@ for (const command of commands) {
 const context: BotContext = {
   client,
   config,
-  supabase: new SupabaseService(config.supabaseUrl, config.supabaseServiceKey),
+  db: new ConvexService(config.convexUrl),
   ethereum: new EthereumService(config.baseRpcUrl, config.registryAddress),
   discord: new DiscordService(),
 };

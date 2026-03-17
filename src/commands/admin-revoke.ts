@@ -22,7 +22,7 @@ export const adminRevokeCommand: Command = {
     }
 
     const user = interaction.options.getUser("user", true);
-    const verification = await context.supabase.getVerificationByDiscord(user.id, interaction.guildId);
+    const verification = await context.db.getVerificationByDiscord(user.id, interaction.guildId);
 
     if (!verification) {
       await interaction.reply({
@@ -38,8 +38,8 @@ export const adminRevokeCommand: Command = {
       context.config.verifiedRoleId,
       context.config.ogAgentRoleId,
     );
-    await context.supabase.deactivateVerification(verification.id);
-    await context.supabase.logAction({
+    await context.db.deactivateVerification(verification.id);
+    await context.db.logAction({
       discordId: user.id,
       guildId: interaction.guildId,
       action: "revoked",

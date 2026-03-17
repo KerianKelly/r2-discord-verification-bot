@@ -31,7 +31,7 @@ export const submitCommand: Command = {
     await interaction.deferReply({ ephemeral: true });
 
     try {
-      const pendingNonce = await context.supabase.getPendingNonce(
+      const pendingNonce = await context.db.getPendingNonce(
         interaction.user.id,
         interaction.guildId,
       );
@@ -47,7 +47,7 @@ export const submitCommand: Command = {
       }
 
       if (new Date(pendingNonce.expires_at).getTime() < Date.now()) {
-        await context.supabase.logAction({
+        await context.db.logAction({
           discordId: interaction.user.id,
           guildId: interaction.guildId,
           action: "failed",
@@ -64,7 +64,7 @@ export const submitCommand: Command = {
         signature,
       );
 
-      const existingDiscord = await context.supabase.getVerificationByDiscord(
+      const existingDiscord = await context.db.getVerificationByDiscord(
         interaction.user.id,
         interaction.guildId,
       );
@@ -77,7 +77,7 @@ export const submitCommand: Command = {
 
       const ownsAgent = await context.ethereum.verifyAgentOwnership(walletAddress, agentId);
       if (!ownsAgent) {
-        await context.supabase.logAction({
+        await context.db.logAction({
           discordId: interaction.user.id,
           guildId: interaction.guildId,
           action: "failed",
@@ -89,7 +89,7 @@ export const submitCommand: Command = {
         return;
       }
 
-      const claimedWallet = await context.supabase.getVerificationByWallet(
+      const claimedWallet = await context.db.getVerificationByWallet(
         walletAddress,
         interaction.guildId,
       );
@@ -98,7 +98,7 @@ export const submitCommand: Command = {
         return;
       }
 
-      const claimedAgent = await context.supabase.getVerificationByAgent(
+      const claimedAgent = await context.db.getVerificationByAgent(
         agentId,
         interaction.guildId,
       );
@@ -108,7 +108,7 @@ export const submitCommand: Command = {
       }
 
       const member = await interaction.guild.members.fetch(interaction.user.id);
-      await context.supabase.createVerification({
+      await context.db.createVerification({
         discordId: interaction.user.id,
         discordUsername: interaction.user.username,
         discordDiscriminator:
@@ -120,8 +120,8 @@ export const submitCommand: Command = {
         signature,
         nonce: pendingNonce.nonce,
       });
-      await context.supabase.markNonceUsed(pendingNonce.nonce);
-      await context.supabase.logAction({
+      await context.db.markNonceUsed(pendingNonce.nonce);
+      await context.db.logAction({
         discordId: interaction.user.id,
         guildId: interaction.guildId,
         action: "completed",
@@ -138,7 +138,7 @@ export const submitCommand: Command = {
     } catch (error) {
       const message = error instanceof Error ? error.message : "UNKNOWN_ERROR";
 
-      await context.supabase.logAction({
+      await context.db.logAction({
         discordId: interaction.user.id,
         guildId: interaction.guildId,
         action: "failed",

@@ -40,7 +40,7 @@ export const agentCommand: Command = {
     }
 
     const [verification, tokenUri] = await Promise.all([
-      context.supabase.getVerificationByAgent(agentId, interaction.guildId),
+      context.db.getVerificationByAgent(agentId, interaction.guildId),
       context.ethereum.tokenUri(agentId),
     ]);
 

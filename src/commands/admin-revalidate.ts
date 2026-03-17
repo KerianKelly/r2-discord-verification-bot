@@ -17,7 +17,7 @@ export const adminRevalidateCommand: Command = {
 
     await interaction.deferReply({ ephemeral: true });
 
-    const verifications = await context.supabase.listActiveVerifications(interaction.guildId);
+    const verifications = await context.db.listActiveVerifications(interaction.guildId);
     let validCount = 0;
     let revokedCount = 0;
 
@@ -25,8 +25,8 @@ export const adminRevalidateCommand: Command = {
       const owner = await context.ethereum.ownerOf(verification.agent_id);
       if (owner.toLowerCase() === verification.wallet_address.toLowerCase()) {
         validCount += 1;
-        await context.supabase.touchVerification(verification.id);
-        await context.supabase.logAction({
+        await context.db.touchVerification(verification.id);
+        await context.db.logAction({
           discordId: verification.discord_id,
           guildId: verification.guild_id,
           action: "revalidated",
@@ -37,7 +37,7 @@ export const adminRevalidateCommand: Command = {
       }
 
       revokedCount += 1;
-      await context.supabase.deactivateVerification(verification.id);
+      await context.db.deactivateVerification(verification.id);
       try {
         const member = await interaction.guild.members.fetch(verification.discord_id);
         await context.discord.removeVerificationRoles(
@@ -48,7 +48,7 @@ export const adminRevalidateCommand: Command = {
       } catch {
         // Member could have left the guild.
       }
-      await context.supabase.logAction({
+      await context.db.logAction({
         discordId: verification.discord_id,
         guildId: verification.guild_id,
         action: "revoked",

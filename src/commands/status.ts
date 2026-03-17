@@ -15,7 +15,7 @@ export const statusCommand: Command = {
       return;
     }
 
-    const verification = await context.supabase.getVerificationByDiscord(
+    const verification = await context.db.getVerificationByDiscord(
       interaction.user.id,
       interaction.guildId,
     );

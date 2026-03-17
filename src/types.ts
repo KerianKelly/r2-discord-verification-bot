@@ -6,7 +6,7 @@ import type {
 import type { AppConfig } from "./config.js";
 import type { DiscordService } from "./services/discord.js";
 import type { EthereumService } from "./services/ethereum.js";
-import type { SupabaseService } from "./services/supabase.js";
+import type { ConvexService } from "./services/convex.js";
 
 export interface PendingNonce {
   id: string;
@@ -49,7 +49,7 @@ export interface VerificationStats {
 export interface BotContext {
   client: Client;
   config: AppConfig;
-  supabase: SupabaseService;
+  db: ConvexService;
   ethereum: EthereumService;
   discord: DiscordService;
 }

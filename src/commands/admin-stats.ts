@@ -15,7 +15,7 @@ export const adminStatsCommand: Command = {
       return;
     }
 
-    const stats = await context.supabase.getStats(interaction.guildId);
+    const stats = await context.db.getStats(interaction.guildId);
     await interaction.reply({
       content: [
         `Total verifications: ${stats.total}`,

@@ -16,7 +16,7 @@ export const verifyCommand: Command = {
       return;
     }
 
-    const existing = await context.supabase.getVerificationByDiscord(
+    const existing = await context.db.getVerificationByDiscord(
       interaction.user.id,
       interaction.guildId,
     );
@@ -36,7 +36,7 @@ export const verifyCommand: Command = {
       nonce,
     });
 
-    await context.supabase.replacePendingNonce(
+    await context.db.replacePendingNonce(
       interaction.user.id,
       interaction.guildId,
       nonce,
@@ -44,7 +44,7 @@ export const verifyCommand: Command = {
       context.config.nonceExpiryMinutes,
     );
 
-    await context.supabase.logAction({
+    await context.db.logAction({
       discordId: interaction.user.id,
       guildId: interaction.guildId,
       action: "initiated",

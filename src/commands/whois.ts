@@ -22,7 +22,7 @@ export const whoisCommand: Command = {
     }
 
     const target = interaction.options.getUser("user") ?? interaction.user;
-    const verification = await context.supabase.getVerificationByDiscord(
+    const verification = await context.db.getVerificationByDiscord(
       target.id,
       interaction.guildId,
     );
